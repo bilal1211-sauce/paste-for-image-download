@@ -113,15 +113,15 @@ async function handleDownload() {
 <template>
   <div
     aria-modal="true"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm"
     role="dialog"
     @click.self="handleCancel"
   >
     <div
-      class="w-full max-w-lg rounded-xl bg-white dark:bg-[#1b1b1b] text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 shadow-2xl overflow-hidden"
+      class="w-full max-w-md max-h-[calc(100vh-1.5rem)] flex flex-col rounded-xl bg-white dark:bg-[#1b1b1b] text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 shadow-2xl overflow-hidden"
     >
       <!-- Header -->
-      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-800">
+      <div class="shrink-0 flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-800">
         <div class="flex items-center gap-2 min-w-0">
           <div class="i-carbon-image text-xl text-fuchsia-600 shrink-0" />
           <h3 class="text-base font-semibold truncate">
@@ -141,16 +141,16 @@ async function handleDownload() {
       </div>
 
       <!-- Body -->
-      <div class="p-5 space-y-5">
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3.5">
         <!-- Image Preview -->
         <div
-          class="relative flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-[#121212] p-3 min-h-40 max-h-72 overflow-hidden"
+          class="relative flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-[#121212] p-2.5 min-h-32 max-h-52 overflow-hidden"
         >
           <img
             v-if="previewUrl"
             :alt="t('preview.image_alt')"
             :src="previewUrl"
-            class="max-h-64 w-auto max-w-full object-contain rounded shadow-sm"
+            class="max-h-44 w-auto max-w-full object-contain rounded shadow-sm"
             @load="onImageLoad"
           >
         </div>
@@ -227,7 +227,7 @@ async function handleDownload() {
 
       <!-- Footer Actions -->
       <div
-        class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 px-5 py-4 border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#161616]"
+        class="shrink-0 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 px-4 py-3 border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#161616]"
       >
         <button
           class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition cursor-pointer"
