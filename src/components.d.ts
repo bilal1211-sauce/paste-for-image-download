@@ -7,8 +7,6 @@ declare module '@vue/runtime-core' {
     Footer: typeof import('./components/Footer.vue')['default']
     ImagePreviewModal: typeof import('./components/ImagePreviewModal.vue')['default']
     README: typeof import('./components/README.md')['default']
-    RouterLink: typeof import('vue-router')['RouterLink']
-    RouterView: typeof import('vue-router')['RouterView']
   }
 }
 
