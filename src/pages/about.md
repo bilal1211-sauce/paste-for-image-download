@@ -7,7 +7,7 @@ title: "About"
     <h3>About</h3>
 </div>
 
-[Paste Image to Download](/) is a utility website made by [Alejandro Akbal](https://akbal.dev)
+[Paste Image to Download](/) is a utility website made by [Bilal Naeem](https://bilal-jee.vercel.app/)
 for downloading images in your clipboard.
 
 This tool was made for those moments where you take a screenshot and it is directly copied to the clipboard. \
@@ -17,4 +17,4 @@ Instead of going to MS Paint, pasting the image, choosing a location and saving 
 The pasted images are processed and downloaded locally in your device. \
 No data is ever sent.
 
-*This is an open source project, check out the [source code](https://github.com/AlejandroAkbal/Paste-Image-to-Download).*
+*This is an open source project, check out the [source code](https://github.com/bilal1211-sauce/paste-for-image-download).*

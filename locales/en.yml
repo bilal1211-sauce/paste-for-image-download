@@ -1,6 +1,10 @@
 app:
-  title: "Paste Image to Download"
-  description: "Paste any image in your clipboard to download. Privacy friendly."
+  title: Paste Image to Download
+  description: Paste any image in your clipboard to preview, rename, convert, and download locally.
+
+nav:
+  brand: SnapPaste
+  lang_label: Roman Urdu
 
 button:
   about: About
@@ -8,11 +12,36 @@ button:
   go: GO
   home: Home
   toggle_dark: Toggle dark mode
-  toggle_langs: Change languages
+  toggle_langs: Switch to Roman Urdu
 
 not-found: Not found
 
 index:
-  title: Paste image to download
-  subtitle: You can also click me
-  body: Use the {keyCombination} key combination to paste an image from your clipboard.
+  badge: 100% Client-Side · Privacy First
+  title: Paste, Customize & Download
+  subtitle: Press Ctrl+V anywhere, click to read clipboard, or drop an image file here.
+  cta: Click to Paste from Clipboard
+  shortcut_prefix: Or press
+  shortcut_suffix: to capture instantly
+  features:
+    preview_title: Instant Preview
+    preview_desc: Check dimensions and file size before saving.
+    rename_title: Custom Rename
+    rename_desc: Clean filenames with auto-sanitization.
+    formats_title: PNG · JPG · WebP
+    formats_desc: Fast local conversion right in your browser.
+
+footer:
+  made_by: Made by
+  privacy: Processed locally on your device. No data is ever uploaded.
+
+preview:
+  title: Export Image
+  image_alt: Pasted clipboard image preview
+  filename: Filename
+  filename_placeholder: pasted-image
+  format: Format
+  cancel: Cancel
+  download: Download
+  converting: Converting...
+  error: Failed to convert image.

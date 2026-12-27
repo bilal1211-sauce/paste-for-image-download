@@ -1,40 +1,58 @@
-<p align='center'>
-  <img src='https://raw.githubusercontent.com/AlejandroAkbal/Paste-Image-to-Download/main/public/favicon.svg' alt='Paste Image to Download' height='100'/>
+<p align="center">
+  <img src="./public/favicon.svg" alt="Paste Image to Download" height="90" />
 </p>
 
-<h1 align='center'>
-Paste Image to Download
-</h1>
+<h1 align="center">Paste Image to Download</h1>
 
-[Paste Image to Download](https://paste.photos/) is a utility website made by [Alejandro Akbal](https://akbal.dev)
-for downloading images in your clipboard.
+<p align="center">
+  A fast, privacy-first web app to paste, preview, rename, and convert clipboard images to PNG, JPG, or WebP — 100% locally in your browser.
+</p>
 
-This tool was made for those moments where you take a screenshot and it is directly copied to the clipboard. \
-Instead of going to MS Paint, pasting the image, choosing a location and saving it... \
-**You can just paste it in this website.**
+<p align="center">
+  Made by <a href="https://bilal-jee.vercel.app/">Bilal Naeem</a> ·
+  <a href="https://github.com/bilal1211-sauce/paste-for-image-download">GitHub Repository</a>
+</p>
 
-![Preview](./public/social.png)
+---
 
-## Social
+## Features
 
-<a href="https://www.producthunt.com/posts/paste-image-to-download?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-paste&#0045;image&#0045;to&#0045;download" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=364588&theme=dark" alt="Paste&#0032;Image&#0032;to&#0032;Download - Download&#0032;any&#0032;image&#0032;from&#0032;your&#0032;clipboard&#0046;&#0032;Locally&#0046; | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+- **Clipboard Paste & Click Capture** — Press `Ctrl + V` (or `Cmd + V`), click the paste zone, or drag & drop an image file.
+- **Pre-Download Preview** — Inspect the captured image dimensions (`width × height`) and file size before saving.
+- **Custom File Rename** — Edit the filename with automatic sanitization of invalid characters and `Enter` to download immediately.
+- **Client-Side Format Conversion** — Export as **PNG**, **JPG** (with automatic white background for transparent images), or **WebP** using the HTML5 `<canvas>` API.
+- **Bilingual Support** — Switch seamlessly between **English** and **Roman Urdu**.
+- **Animated Dark / Light Theme** — Smooth circular origin-based theme transition.
+- **100% Private** — Everything runs locally in your browser; nothing is ever uploaded.
 
 ## Usage
 
 ### Development
 
-Just run and visit http://localhost:3333
+Install dependencies (recommended with `pnpm`):
 
 ```bash
+pnpm install
 pnpm dev
 ```
 
-### Build
-
-To build the App, run
+Or with npm:
 
 ```bash
-pnpm build
+npm run dev
 ```
 
-And you will see the generated file in `dist` that ready to be served.
+Visit `http://localhost:3333`.
+
+### Build
+
+```bash
+npm run build
+```
+
+### Test & Typecheck
+
+```bash
+npm run test:unit
+npm run typecheck
+```

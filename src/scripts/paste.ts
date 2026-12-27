@@ -1,95 +1,101 @@
-'use strict'
+export interface CapturedImage {
+  blob: Blob
+  fileName?: string
+}
 
-export async function pasteClickListener(event: Event) {
-  event.preventDefault()
-  event.stopPropagation()
+export type ImageCapturedHandler = (image: CapturedImage) => void
 
-  if (!navigator?.clipboard?.read) {
-    console.info('Clipboard read is not supported.')
+export async function readClipboardImage(onCapture: ImageCapturedHandler): Promise<void> {
+  if (!navigator?.clipboard?.read)
     return
-  }
 
   const clipboardItems = await navigator.clipboard.read()
 
-  if (!clipboardItems) {
-    console.info('There is no clipboard data')
+  if (!clipboardItems)
     return
-  }
 
-  await parseClipboardItems(clipboardItems)
+  await parseClipboardItems(clipboardItems, onCapture)
 }
 
-async function parseClipboardItems(clipboardItems: ClipboardItem[]) {
+async function parseClipboardItems(
+  clipboardItems: ClipboardItem[],
+  onCapture: ImageCapturedHandler,
+) {
   for (const clipboardItem of clipboardItems) {
-    //
     for (const itemType of clipboardItem.types) {
-      //
-      let parsedItem: Blob
-
       const itemGenericType = itemType.split('/')[0]
 
-      switch (itemGenericType) {
-        case 'image':
-          parsedItem = await clipboardItem.getType(itemType)
-          break
+      if (itemGenericType !== 'image')
+        continue
 
-        default:
-          console.warn('Unknown clipboard item type: ', itemType)
-          continue
-      }
-
-      downloadBlob(parsedItem)
+      const parsedItem = await clipboardItem.getType(itemType)
+      onCapture({ blob: parsedItem })
+      return
     }
   }
 }
 
-export function pasteKeyboardListener(event: ClipboardEvent) {
-  event.preventDefault()
-  event.stopPropagation()
+export function handlePasteEvent(
+  event: ClipboardEvent,
+  onCapture: ImageCapturedHandler,
+) {
+  const target = event.target as HTMLElement | null
+  const isEditableTarget = Boolean(
+    target?.closest('input, textarea, [contenteditable="true"]'),
+  )
 
   const clipboardData = event.clipboardData
+  if (!clipboardData)
+    return
 
-  if (!clipboardData) {
-    console.info('There is no clipboard data')
+  const captured = extractImageFromDataTransfer(clipboardData.items)
+  if (!captured) {
+    // Allow normal text pasting inside inputs (e.g. renaming the file)
+    if (!isEditableTarget) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
     return
   }
 
-  const clipboardItems = clipboardData.items
-
-  parseDataTransferItemList(clipboardItems)
+  event.preventDefault()
+  event.stopPropagation()
+  onCapture(captured)
 }
 
-function parseDataTransferItemList(clipboardItems: DataTransferItemList) {
-  // @ts-expect-error it already has a type
-  for (const item: DataTransferItem of clipboardItems) {
-    //
-    let parsedItem: File
-
+function extractImageFromDataTransfer(
+  clipboardItems: DataTransferItemList,
+): CapturedImage | null {
+  for (let i = 0; i < clipboardItems.length; i++) {
+    const item = clipboardItems[i]
     const itemGenericType = item.type.split('/')[0]
 
-    switch (itemGenericType) {
-      case 'image':
-        parsedItem = item.getAsFile()
-        break
+    if (itemGenericType !== 'image')
+      continue
 
-      default:
-        console.warn('Unknown clipboard item type: ', item.type)
-        continue
+    const parsedItem = item.getAsFile()
+    if (parsedItem) {
+      return {
+        blob: parsedItem,
+        fileName: parsedItem.name,
+      }
     }
-
-    downloadBlob(parsedItem, parsedItem.name)
   }
+
+  return null
 }
 
-export function downloadBlob(blob: Blob, fileName = 'image') {
+export function downloadBlob(blob: Blob, fileName = 'pasted-image.png') {
   const url = URL.createObjectURL(blob)
 
   const link = document.createElement('a')
   link.href = url
   link.download = fileName
 
+  document.body.appendChild(link)
   link.click()
   link.remove()
 
-  URL.revokeObjectURL(url)
+  // Defer revocation slightly so the browser can start the download reliably
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

@@ -1,9 +1,35 @@
 <script lang="ts" setup>
-import { pasteClickListener, pasteKeyboardListener } from '~/scripts/paste'
-
-document.body.addEventListener('paste', pasteKeyboardListener)
+import { type CapturedImage, handlePasteEvent, readClipboardImage } from '~/scripts/paste'
 
 const { t } = useI18n()
+
+const capturedImage = ref<CapturedImage | null>(null)
+
+function onImageCaptured(image: CapturedImage) {
+  capturedImage.value = image
+}
+
+function onClickPaste(event: Event) {
+  event.preventDefault()
+  event.stopPropagation()
+  readClipboardImage(onImageCaptured)
+}
+
+function onWindowPaste(event: ClipboardEvent) {
+  handlePasteEvent(event, onImageCaptured)
+}
+
+function clearCapturedImage() {
+  capturedImage.value = null
+}
+
+onMounted(() => {
+  document.body.addEventListener('paste', onWindowPaste)
+})
+
+onBeforeUnmount(() => {
+  document.body.removeEventListener('paste', onWindowPaste)
+})
 </script>
 
 <template>
@@ -14,7 +40,7 @@ const { t } = useI18n()
       hover:(border-gray-600 dark:border-gray-200)
       focus-visible:(border-gray-600 dark:border-gray-200)"
       type="button"
-      @click="pasteClickListener"
+      @click="onClickPaste"
     >
       <div class="flex-auto grid items-center">
         <div class="flex flex-col items-center gap-4">
@@ -38,4 +64,11 @@ const { t } = useI18n()
       key combination to paste an image from your clipboard.
     </p>
   </div>
+
+  <ImagePreviewModal
+    v-if="capturedImage"
+    :image-blob="capturedImage.blob"
+    :initial-name="capturedImage.fileName"
+    @close="clearCapturedImage"
+  />
 </template>

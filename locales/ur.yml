@@ -1,0 +1,47 @@
+app:
+  title: Paste Image to Download
+  description: Apne clipboard se koi bhi image paste karein, rename karein, format badlein aur locally download karein.
+
+nav:
+  brand: SnapPaste
+  lang_label: English
+
+button:
+  about: Maloomat
+  back: Wapis
+  go: Chalein
+  home: Home
+  toggle_dark: Dark ya Light mode badlein
+  toggle_langs: English mein badlein
+
+not-found: Safha nahi mila
+
+index:
+  badge: 100% Local · Mukammal Privacy
+  title: Image Paste Karein, Customize Karein & Download Karein
+  subtitle: Kahin bhi Ctrl+V dabayein, clipboard parhne ke liye click karein, ya image yahan drop karein.
+  cta: Clipboard se Paste karne ke liye Click karein
+  shortcut_prefix: Ya foran capture karne ke liye
+  shortcut_suffix: dabayein
+  features:
+    preview_title: Fori Preview
+    preview_desc: Save karne se pehle dimensions aur size dekhein.
+    rename_title: Apna Naam Rakhein
+    rename_desc: Asaan aur safe filename customization.
+    formats_title: PNG · JPG · WebP
+    formats_desc: Browser ke andar hi tez format conversion.
+
+footer:
+  made_by: Banaya hai
+  privacy: Sab kuch aapke device par locally process hota hai. Koi data upload nahi hota.
+
+preview:
+  title: Image Export Karein
+  image_alt: Paste ki gayi image ka preview
+  filename: File ka Naam
+  filename_placeholder: pasted-image
+  format: Format
+  cancel: Cancel Karein
+  download: Download Karein
+  converting: Convert ho raha hai...
+  error: Image convert nahi ho saki.

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { toggleDark } from '~/composables'
+import { toggleDarkWithAnimation } from '~/composables'
 
 const { t, availableLocales, locale } = useI18n()
 
@@ -20,12 +20,12 @@ const toggleLocales = () => {
     </RouterLink>
 
     <div class="mt-2">
-      <button :title="t('button.toggle_dark')" class="icon-btn mx-2" type="button" @click="toggleDark()">
+      <button :title="t('button.toggle_dark')" class="icon-btn mx-2" type="button" @click="toggleDarkWithAnimation($event)">
         <div class="i-carbon-sun dark:i-carbon-moon" />
       </button>
 
       <a
-        class="icon-btn mx-2" href="https://github.com/AlejandroAkbal/Paste-Image-to-Download" rel="noreferrer" target="_blank" title="GitHub"
+        class="icon-btn mx-2" href="https://github.com/bilal1211-sauce/paste-for-image-download" rel="noreferrer" target="_blank" title="GitHub"
       >
         <div class="i-carbon-logo-github" />
       </a>
