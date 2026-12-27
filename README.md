@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Made by <a href="https://bilal-jee.vercel.app/">Bilal Naeem</a> ·
+  Made by <a href="https://bilal-jee.vercel.app/">Bilal Naeem</a> &amp; <a href="https://github.com/AlejandroAkbal">Alejandro Akbal</a> ·
   <a href="https://github.com/bilal1211-sauce/paste-for-image-download">GitHub Repository</a>
 </p>
 
